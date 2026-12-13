@@ -40,7 +40,6 @@
     .nav-right { display: flex; align-items: center; gap: 14px; }
     .book-link { border: 0; border-radius: 30px; background: var(--lime); color: var(--ink); padding: 12px 20px; font-family: var(--serif); font-size: 13px; font-weight: 600; }
     .book-link:hover { background: #dda74f; }
-
     .hero { overflow: hidden; }
     .hero img { display: block; width: 100%; height: auto; }
     .hero-cta { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); background: var(--lime); padding: 14px 19px; border-radius: 30px; font-size: 13px; font-weight: 600; transition: background .2s, transform .2s; }
@@ -62,6 +61,16 @@
     .property-rates { display: flex; gap: 26px; }
     .property-rate strong { display: block; margin-top: 5px; font-size: 16px; font-weight: 600; white-space: nowrap; }
     .property-gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
+    .listing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .listing-card { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); transition: transform .2s, box-shadow .2s; }
+    .listing-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .listing-card:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    .listing-card-image { display: block; width: 100%; aspect-ratio: 1.5 / 1; object-fit: cover; }
+    .listing-card-content { padding: 14px 15px 16px; }
+    .listing-card-title { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
+    .listing-card-location { margin: 0 0 10px; color: var(--muted); font-size: 12px; }
+    .listing-card-rate { margin: 0; font-size: 12px; }
+    .listing-card-rate strong { font-size: 14px; }
     .property-photo { min-width: 0; margin: 0; overflow: hidden; border-radius: 7px; background: var(--canvas); }
     .property-photo img { display: block; width: 100%; aspect-ratio: 1.2 / 1; object-fit: cover; transition: transform .45s; }
     .property-photo:hover img { transform: scale(1.035); }
@@ -98,6 +107,7 @@
 
     @media (max-width: 850px) {
       .property-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .listing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .nav-links { gap: 16px; }
     }
     @media (max-width: 600px) {
@@ -111,6 +121,7 @@
       .property-rates { width: 100%; justify-content: space-between; gap: 12px; }
       .property-rate strong { font-size: 14px; }
       .property-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .listing-grid { grid-template-columns: 1fr; }
       .property-photo img { aspect-ratio: 1 / 1; }
       .host-banner { padding-bottom: 50px; }
       .host-text { padding: 28px 25px; }
@@ -124,9 +135,10 @@
 <body>
   <header>
     <nav class="nav wrap" aria-label="Main navigation">
-      <a class="brand" href="#" aria-label="Cozyra Homes home"><img class="brand-logo" src="cozyra-logo.jpeg" alt="Cozyra Homes — Stays, Comfort, Experiences"></a>
       <div class="nav-links">
         <a href="#stays">Find a stay</a>
+        <a href="#two-bedroom">Two-bedroom stay</a>
+        <a href="#three-bedroom">Three-bedroom stay</a>
         <a href="#how-it-works">How it works</a>
         <a href="#host">For hosts</a>
       </div>
@@ -144,6 +156,38 @@
     <section class="section wrap" id="stays">
       <div class="section-top">
         <div><div class="section-kicker">Cozyra Homes</div><h1>Find your space. Enjoy your stay.</h1><p class="section-sub">Discover stylish, comfortable and thoughtfully selected apartments for your next stay.</p></div>
+      </div>
+      <div class="listing-grid" aria-label="Available apartments">
+        <a class="listing-card" href="#one-bedroom">
+          <img class="listing-card-image" src="bnb-11.jpeg" alt="Living room in the one-bedroom apartment" loading="lazy">
+          <div class="listing-card-content">
+            <p class="listing-card-title">One-bedroom apartment</p>
+            <p class="listing-card-location">Westlands · Misty Springs</p>
+            <p class="listing-card-rate"><strong>KSh 8,500</strong> per night</p>
+          </div>
+        </a>
+        <a class="listing-card" href="#two-bedroom">
+          <img class="listing-card-image" src="bnb-2br-01.jpeg" alt="Living and dining area in the two-bedroom apartment" loading="lazy">
+          <div class="listing-card-content">
+            <p class="listing-card-title">Two-bedroom apartment</p>
+            <p class="listing-card-location">Westlands</p>
+            <p class="listing-card-rate"><strong>KSh 13,000</strong> per night</p>
+          </div>
+        </a>
+        <a class="listing-card" href="#three-bedroom">
+          <img class="listing-card-image" src="bnb-3br-01.jpeg" alt="Living room in the three-bedroom apartment" loading="lazy">
+          <div class="listing-card-content">
+            <p class="listing-card-title">Three-bedroom apartment</p>
+            <p class="listing-card-location">Westlands</p>
+            <p class="listing-card-rate"><strong>KSh 13,500</strong> per night</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section wrap" id="one-bedroom">
+      <div class="section-top">
+        <div><div class="section-kicker">Cozyra Homes</div><h2>One-bedroom stay</h2><p class="section-sub">Westlands · Misty Springs</p></div>
       </div>
       <div class="property-details" aria-label="Property location and rates">
         <div>
@@ -172,6 +216,69 @@
       </div>
     </section>
 
+    <section class="section wrap" id="two-bedroom">
+      <div class="section-top">
+        <div>
+          <div class="section-kicker">Cozyra Homes</div>
+          <h2>Two-bedroom stay</h2>
+          <p class="section-sub">A spacious Westlands apartment for a comfortable stay.</p>
+        </div>
+      </div>
+      <div class="property-details" aria-label="Two-bedroom apartment location and rate">
+        <div>
+          <span class="property-details-label">Location</span>
+          <p class="property-name">Westlands</p>
+          <p class="property-type">Two-bedroom apartment</p>
+        </div>
+        <div class="property-rates">
+          <div class="property-rate"><span>Per night</span><strong>KSh 13,000</strong></div>
+        </div>
+      </div>
+      <div class="property-gallery" aria-label="Photos of the two-bedroom Westlands apartment">
+        <figure class="property-photo"><img src="bnb-2br-01.jpeg" alt="Open-plan living and dining area with a staircase and desk" loading="lazy"><figcaption>Living and dining area</figcaption></figure>
+        <figure class="property-photo"><img src="bnb-2br-02.jpeg" alt="Bedroom with a large bed and decorative wall art" loading="lazy"><figcaption>Bedroom</figcaption></figure>
+        <figure class="property-photo"><img src="bnb-2br-03.jpeg" alt="Bright landing with a bench and a view of the city" loading="lazy"><figcaption>Apartment landing</figcaption></figure>
+        <figure class="property-photo"><img src="bnb-2br-04.jpeg" alt="Apartment entryway with a decorative mirror and bathroom doorway" loading="lazy"><figcaption>Entryway</figcaption></figure>
+        <figure class="property-photo"><img src="bnb-2br-05.jpeg" alt="Modern kitchen with fitted appliances and light cabinetry" loading="lazy"><figcaption>Fully equipped kitchen</figcaption></figure>
+        <figure class="property-photo"><img src="bnb-2br-06.jpeg" alt="Bedroom with a double bed and warm neutral decor" loading="lazy"><figcaption>Comfortable bedroom</figcaption></figure>
+        <figure class="property-photo"><img src="bnb-2br-07.jpeg" alt="Bright open-plan living room with kitchen and dining area" loading="lazy"><figcaption>Open-plan living space</figcaption></figure>
+        <figure class="property-photo"><img src="bnb-2br-08.jpeg" alt="Private balcony seating overlooking the city" loading="lazy"><figcaption>Private balcony</figcaption></figure>
+        <figure class="property-photo"><img src="bnb-2br-09.jpeg" alt="Bedroom with a king-size bed and large city-facing windows" loading="lazy"><figcaption>Guest bedroom</figcaption></figure>
+        <figure class="property-photo"><img src="bnb-2br-10.jpeg" alt="Rooftop swimming pool with views over Westlands" loading="lazy"><figcaption>Rooftop swimming pool</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section wrap" id="three-bedroom">
+      <div class="section-top">
+        <div>
+          <div class="section-kicker">Cozyra Homes</div>
+          <h2>Three-bedroom stay</h2>
+          <p class="section-sub">A spacious Westlands apartment with comfortable living areas and shared amenities.</p>
+        </div>
+      </div>
+      <div class="property-details" aria-label="Three-bedroom apartment location and rate">
+        <div>
+          <span class="property-details-label">Location</span>
+          <p class="property-name">Westlands</p>
+          <p class="property-type">Three-bedroom apartment</p>
+        </div>
+        <div class="property-rates">
+          <div class="property-rate"><span>Per night</span><strong>KSh 13,500</strong></div>
+        </div>
+      </div>
+      <div class="property-gallery" aria-label="Photos of the three-bedroom Westlands apartment">
+        <figure class="property-photo"><img src="bnb-3br-01.jpeg" alt="Bright living room with a large white sectional sofa" loading="lazy"><figcaption>Spacious living room</figcaption></figure>
+        <figure class="property-photo"><img src="bnb-3br-02.jpeg" alt="Open-plan dining and living area with a modern kitchen" loading="lazy"><figcaption>Dining and living area</figcaption></figure>
+        <figure class="property-photo"><img src="bnb-3br-03.jpeg" alt="Private balcony with seating and greenery views" loading="lazy"><figcaption>Private balcony</figcaption></figure>
+        <figure class="property-photo"><img src="bnb-3br-04.jpeg" alt="Outdoor swimming pool and sun loungers" loading="lazy"><figcaption>Swimming pool</figcaption></figure>
+        <figure class="property-photo"><img src="bnb-3br-05.jpeg" alt="Residents' fitness room with table tennis and cardio equipment" loading="lazy"><figcaption>Residents' fitness room</figcaption></figure>
+        <figure class="property-photo"><img src="bnb-3br-06.jpeg" alt="Gym area with dumbbells and strength equipment" loading="lazy"><figcaption>Fully equipped gym</figcaption></figure>
+        <figure class="property-photo"><img src="bnb-3br-07.jpeg" alt="Rooftop dining terrace with city views" loading="lazy"><figcaption>Rooftop terrace</figcaption></figure>
+        <figure class="property-photo"><img src="bnb-3br-08.jpeg" alt="Westlands cityscape at sunset" loading="lazy"><figcaption>Westlands views</figcaption></figure>
+        <figure class="property-photo"><img src="bnb-3br-09.jpeg" alt="Outdoor swimming pool surrounded by landscaped grounds" loading="lazy"><figcaption>Residents' pool</figcaption></figure>
+      </div>
+    </section>
+
     <section class="host-banner wrap" id="host">
       <div class="host-panel">
         <div class="host-text"><div class="section-kicker">Plan your stay</div><h2>Make yourself at home.</h2><p>Ask us about availability, dates, and anything you would like to know before your stay at Cozyra Homes.</p><div class="booking-actions"><button class="hero-cta" type="button" onclick="openBooking()">Ask about your dates <span aria-hidden="true">↗</span></button><a class="whatsapp-direct" data-whatsapp-link href="https://wa.me/254798326098" target="_blank" rel="noopener noreferrer">WhatsApp · 0798 326 098</a></div></div>
@@ -182,7 +289,7 @@
   <footer id="how-it-works">
     <div class="footer-inner wrap">
       <a class="brand" href="#" aria-label="Cozyra Homes home"><img class="brand-logo" src="cozyra-logo.jpeg" alt="Cozyra Homes — Stays, Comfort, Experiences"></a>
-      <span>Stay a little closer to what matters.</span>
+      <span>Thoughtfully curated stays, made to feel like home</span>
       <div class="footer-links"><a href="#stays">Find a stay</a><a href="#host">Plan your stay</a><a data-whatsapp-link href="https://wa.me/254798326098" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
       <span>© <span id="year"></span> Cozyra Homes</span>
     </div>
